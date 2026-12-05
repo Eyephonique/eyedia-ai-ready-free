@@ -1,0 +1,890 @@
+/**
+ * eyedia AI Ready — Admin Styles
+ *
+ * Design tokens & rules applied from UI/UX Pro Max Skill:
+ * - 8px spacing rhythm (§5 spacing-scale)
+ * - 4.5:1 contrast ratio (§1 color-contrast)
+ * - Visible focus states (§1 focus-states)
+ * - Font scale: 13/14/16/20/24 (§6 font-scale)
+ * - Line-height 1.5 body (§6 line-height)
+ * - Weight hierarchy: 700 headings, 600 labels, 400 body (§6 weight-hierarchy)
+ * - Semantic color tokens (§6 color-semantic)
+ * - Loading feedback on async (§2 loading-buttons)
+ * - 150-300ms transitions (§7 duration-timing)
+ */
+
+/* === Design Tokens === */
+:root {
+	--eyedia-primary: #2271b1;
+	--eyedia-primary-hover: #135e96;
+	--eyedia-success: #00a32a;
+	--eyedia-warning: #dba617;
+	--eyedia-error: #d63638;
+	--eyedia-surface: #fff;
+	--eyedia-surface-alt: #f6f7f7;
+	--eyedia-border: #c3c4c7;
+	--eyedia-border-light: #e0e0e0;
+	--eyedia-text-primary: #1d2327;
+	--eyedia-text-secondary: #50575e;
+	--eyedia-text-muted: #787c82;
+	--eyedia-radius: 4px;
+	--eyedia-radius-lg: 8px;
+	--eyedia-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.07);
+	--eyedia-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.1);
+	--eyedia-transition: 200ms ease-out;
+	--eyedia-space-xs: 4px;
+	--eyedia-space-sm: 8px;
+	--eyedia-space-md: 16px;
+	--eyedia-space-lg: 24px;
+	--eyedia-space-xl: 32px;
+	--eyedia-space-xxl: 48px;
+}
+
+/* === Page Wrapper === */
+.eyedia-ai-ready-wrap {
+	max-width: 900px;
+}
+
+.eyedia-ai-ready-wrap h1 {
+	font-size: 24px;
+	font-weight: 700;
+	color: var(--eyedia-text-primary);
+	line-height: 1.3;
+	margin-bottom: var(--eyedia-space-xs);
+}
+
+.eyedia-ai-ready-wrap > p.description {
+	font-size: 14px;
+	color: var(--eyedia-text-secondary);
+	line-height: 1.5;
+	margin-bottom: var(--eyedia-space-lg);
+}
+
+/* === Tab Navigation === */
+.eyedia-ai-ready-wrap .nav-tab-wrapper {
+	margin-bottom: var(--eyedia-space-lg);
+	border-bottom: 1px solid var(--eyedia-border);
+}
+
+.eyedia-ai-ready-wrap .nav-tab {
+	font-size: 14px;
+	font-weight: 600;
+	padding: 8px 16px;
+	border-radius: var(--eyedia-radius) var(--eyedia-radius) 0 0;
+	transition: color var(--eyedia-transition), background var(--eyedia-transition);
+}
+
+.eyedia-ai-ready-wrap .nav-tab:focus {
+	outline: 2px solid var(--eyedia-primary);
+	outline-offset: -2px;
+	box-shadow: none;
+}
+
+.eyedia-ai-ready-wrap .nav-tab-active {
+	color: var(--eyedia-text-primary);
+	border-bottom-color: var(--eyedia-surface);
+}
+
+/* === Tab Content === */
+.eyedia-tab-content {
+	display: none;
+	animation: eyedia-fade-in 200ms ease-out;
+}
+
+.eyedia-tab-content.active {
+	display: block;
+}
+
+@keyframes eyedia-fade-in {
+	from {
+		opacity: 0;
+		transform: translateY(4px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+/* === Section Headings === */
+.eyedia-tab-content h2 {
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--eyedia-text-primary);
+	line-height: 1.3;
+	margin: 0 0 var(--eyedia-space-md) 0;
+	padding-bottom: var(--eyedia-space-sm);
+	border-bottom: 1px solid var(--eyedia-border-light);
+}
+
+.eyedia-tab-content h3 {
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--eyedia-text-primary);
+	line-height: 1.4;
+	margin: var(--eyedia-space-lg) 0 var(--eyedia-space-sm) 0;
+}
+
+/* === Form Table === */
+.eyedia-ai-ready-wrap .form-table {
+	margin-top: var(--eyedia-space-md);
+}
+
+.eyedia-ai-ready-wrap .form-table th {
+	width: 200px;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--eyedia-text-primary);
+	line-height: 1.5;
+	padding: 12px 10px 12px 0;
+	vertical-align: top;
+}
+
+.eyedia-ai-ready-wrap .form-table td {
+	font-size: 14px;
+	line-height: 1.5;
+	padding: 12px 10px;
+	color: var(--eyedia-text-primary);
+}
+
+.eyedia-ai-ready-wrap .form-table td label {
+	font-size: 14px;
+	color: var(--eyedia-text-primary);
+	cursor: pointer;
+}
+
+.eyedia-ai-ready-wrap .form-table td .description {
+	font-size: 13px;
+	color: var(--eyedia-text-muted);
+	line-height: 1.5;
+	margin-top: var(--eyedia-space-xs);
+}
+
+.eyedia-ai-ready-wrap .form-table input[type="text"],
+.eyedia-ai-ready-wrap .form-table input[type="url"],
+.eyedia-ai-ready-wrap .form-table input[type="email"],
+.eyedia-ai-ready-wrap .form-table input[type="tel"] {
+	font-size: 14px;
+	padding: 6px 10px;
+	border: 1px solid var(--eyedia-border);
+	border-radius: var(--eyedia-radius);
+	transition: border-color var(--eyedia-transition), box-shadow var(--eyedia-transition);
+}
+
+.eyedia-ai-ready-wrap .form-table input:focus {
+	border-color: var(--eyedia-primary);
+	box-shadow: 0 0 0 1px var(--eyedia-primary);
+	outline: none;
+}
+
+/* === Code Preview (Textareas) === */
+.eyedia-ai-ready-wrap textarea.code {
+	font-family: Consolas, Monaco, "Courier New", monospace;
+	font-size: 13px;
+	line-height: 1.6;
+	background: var(--eyedia-surface-alt);
+	border: 1px solid var(--eyedia-border);
+	border-radius: var(--eyedia-radius);
+	padding: var(--eyedia-space-md);
+	color: var(--eyedia-text-primary);
+	resize: vertical;
+}
+
+.eyedia-ai-ready-wrap textarea.code:focus {
+	border-color: var(--eyedia-primary);
+	box-shadow: 0 0 0 1px var(--eyedia-primary);
+	outline: none;
+}
+
+/* === Buttons === */
+.eyedia-ai-ready-wrap .button {
+	font-size: 13px;
+	font-weight: 600;
+	padding: 6px 16px;
+	border-radius: var(--eyedia-radius);
+	transition: background var(--eyedia-transition), border-color var(--eyedia-transition), color var(--eyedia-transition);
+	cursor: pointer;
+	min-height: 36px;
+	line-height: 1.5;
+}
+
+.eyedia-ai-ready-wrap .button:focus {
+	outline: 2px solid var(--eyedia-primary);
+	outline-offset: 1px;
+	box-shadow: none;
+}
+
+.eyedia-ai-ready-wrap .button:disabled,
+.eyedia-ai-ready-wrap .button[disabled] {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.eyedia-ai-ready-wrap .button-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--eyedia-space-sm);
+	align-items: center;
+	margin-top: var(--eyedia-space-md);
+}
+
+/* === Score Circle === */
+.eyedia-score-circle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 120px;
+	height: 120px;
+	border-radius: 50%;
+	border: 6px solid var(--eyedia-success);
+	font-size: 32px;
+	font-weight: 700;
+	line-height: 1;
+	margin: var(--eyedia-space-lg) 0;
+	transition: border-color var(--eyedia-transition), color var(--eyedia-transition);
+	background: var(--eyedia-surface);
+	box-shadow: var(--eyedia-shadow-sm);
+}
+
+/* === Score Table === */
+.eyedia-ai-ready-wrap .eyedia-score-table {
+	max-width: 700px;
+	margin-top: var(--eyedia-space-md);
+	border: 1px solid var(--eyedia-border-light);
+	border-radius: var(--eyedia-radius);
+	overflow: hidden;
+}
+
+.eyedia-ai-ready-wrap .eyedia-score-table th {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--eyedia-text-secondary);
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	background: var(--eyedia-surface-alt);
+	padding: 10px 12px;
+}
+
+.eyedia-ai-ready-wrap .eyedia-score-table td {
+	font-size: 14px;
+	padding: 10px 12px;
+	vertical-align: middle;
+	border-top: 1px solid var(--eyedia-border-light);
+}
+
+.eyedia-ai-ready-wrap .eyedia-score-table .eyedia-check-icon {
+	font-size: 16px;
+	width: 24px;
+	text-align: center;
+}
+
+.eyedia-ai-ready-wrap .eyedia-score-table .eyedia-check-pass {
+	color: var(--eyedia-success);
+}
+
+.eyedia-ai-ready-wrap .eyedia-score-table .eyedia-check-fail {
+	color: var(--eyedia-error);
+}
+
+.eyedia-ai-ready-wrap .eyedia-score-table a {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--eyedia-primary);
+	text-decoration: none;
+	transition: color var(--eyedia-transition);
+}
+
+.eyedia-ai-ready-wrap .eyedia-score-table a:hover {
+	color: var(--eyedia-primary-hover);
+	text-decoration: underline;
+}
+
+.eyedia-ai-ready-wrap .eyedia-score-table a:focus {
+	outline: 2px solid var(--eyedia-primary);
+	outline-offset: 1px;
+}
+
+/* === Bot Management — Toggle Cards === */
+.eyedia-bot-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: var(--eyedia-space-md);
+	margin-top: var(--eyedia-space-md);
+}
+
+.eyedia-bot-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px var(--eyedia-space-md);
+	background: var(--eyedia-surface);
+	border: 1px solid var(--eyedia-border-light);
+	border-radius: var(--eyedia-radius-lg);
+	transition: border-color var(--eyedia-transition), box-shadow var(--eyedia-transition);
+}
+
+.eyedia-bot-card:hover {
+	border-color: var(--eyedia-border);
+	box-shadow: var(--eyedia-shadow-sm);
+}
+
+.eyedia-bot-card:focus-within {
+	border-color: var(--eyedia-primary);
+	box-shadow: 0 0 0 1px var(--eyedia-primary);
+}
+
+.eyedia-bot-name {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--eyedia-text-primary);
+	line-height: 1.4;
+}
+
+.eyedia-bot-company {
+	font-size: 12px;
+	color: var(--eyedia-text-muted);
+	line-height: 1.4;
+}
+
+.eyedia-bot-toggle {
+	display: flex;
+	gap: var(--eyedia-space-sm);
+	align-items: center;
+}
+
+.eyedia-bot-toggle label {
+	font-size: 13px;
+	cursor: pointer;
+	padding: 4px 8px;
+	border-radius: var(--eyedia-radius);
+	transition: background var(--eyedia-transition), color var(--eyedia-transition);
+}
+
+.eyedia-bot-toggle input[type="radio"] {
+	margin-right: 2px;
+}
+
+/* === Info Notice (Schema Tab) === */
+.eyedia-ai-ready-wrap .eyedia-notice {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--eyedia-space-sm);
+	padding: var(--eyedia-space-md);
+	margin: var(--eyedia-space-md) 0;
+	background: #f0f6fc;
+	border: 1px solid #c5d9ed;
+	border-left: 4px solid var(--eyedia-primary);
+	border-radius: var(--eyedia-radius);
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--eyedia-text-primary);
+}
+
+.eyedia-notice-icon {
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+	color: var(--eyedia-primary);
+}
+
+/* === Status Text === */
+.eyedia-status {
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 36px;
+	transition: opacity var(--eyedia-transition);
+}
+
+.eyedia-status--success {
+	color: var(--eyedia-success);
+}
+
+.eyedia-status--loading {
+	color: var(--eyedia-text-muted);
+}
+
+.eyedia-status--error {
+	color: var(--eyedia-error);
+}
+
+/* === Preview Links === */
+.eyedia-preview-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--eyedia-space-sm);
+	margin: var(--eyedia-space-md) 0;
+}
+
+/* === Checkbox List (Post Types) === */
+.eyedia-checkbox-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--eyedia-space-xs);
+}
+
+.eyedia-checkbox-list label {
+	display: flex;
+	align-items: center;
+	gap: var(--eyedia-space-sm);
+	padding: 4px 0;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.eyedia-checkbox-list code {
+	font-size: 12px;
+	color: var(--eyedia-text-muted);
+	background: var(--eyedia-surface-alt);
+	padding: 1px 6px;
+	border-radius: 3px;
+}
+
+/* === Responsive === */
+@media screen and (max-width: 782px) {
+	.eyedia-ai-ready-wrap .form-table th {
+		width: auto;
+		display: block;
+		padding-bottom: var(--eyedia-space-xs);
+	}
+
+	.eyedia-ai-ready-wrap .form-table td {
+		display: block;
+		padding-left: 0;
+	}
+
+	.eyedia-bot-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.eyedia-score-circle {
+		width: 100px;
+		height: 100px;
+		font-size: 26px;
+		border-width: 5px;
+	}
+}
+
+/* === Loading Spinner (§2 loading-buttons, §7 duration-timing) === */
+@keyframes eyedia-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.eyedia-spinner {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	border: 2px solid var(--eyedia-border);
+	border-top-color: var(--eyedia-primary);
+	border-radius: 50%;
+	animation: eyedia-spin 600ms linear infinite;
+	vertical-align: middle;
+	margin-right: var(--eyedia-space-xs);
+}
+
+/* === Pro Badge === */
+.eyedia-pro-badge {
+	display: inline-block;
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+	background: linear-gradient(135deg, #667eea, #764ba2);
+	color: #fff;
+	padding: 2px 6px;
+	border-radius: 3px;
+	vertical-align: middle;
+	margin-left: 4px;
+	line-height: 1.4;
+}
+
+/* === Pro Feature Cards === */
+.eyedia-pro-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: var(--eyedia-space-md);
+	margin-top: var(--eyedia-space-md);
+}
+
+.eyedia-pro-card {
+	position: relative;
+	display: flex;
+	gap: var(--eyedia-space-md);
+	padding: var(--eyedia-space-md);
+	background: var(--eyedia-surface);
+	border: 1px solid var(--eyedia-border-light);
+	border-radius: var(--eyedia-radius-lg);
+	transition: border-color var(--eyedia-transition), box-shadow var(--eyedia-transition);
+}
+
+.eyedia-pro-card:hover {
+	border-color: var(--eyedia-border);
+	box-shadow: var(--eyedia-shadow-sm);
+}
+
+.eyedia-pro-card--locked {
+	opacity: 0.75;
+}
+
+.eyedia-pro-card--locked:hover {
+	opacity: 1;
+}
+
+.eyedia-pro-lock {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	color: var(--eyedia-text-muted);
+	font-size: 16px;
+}
+
+.eyedia-pro-card-icon {
+	flex-shrink: 0;
+	width: 40px;
+	height: 40px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--eyedia-surface-alt);
+	border-radius: var(--eyedia-radius);
+	color: var(--eyedia-primary);
+}
+
+.eyedia-pro-card-icon .dashicons {
+	font-size: 20px;
+	width: 20px;
+	height: 20px;
+}
+
+.eyedia-pro-card-content h4 {
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--eyedia-text-primary);
+	margin: 0 0 var(--eyedia-space-xs) 0;
+	line-height: 1.4;
+}
+
+.eyedia-pro-card-content p {
+	font-size: 13px;
+	color: var(--eyedia-text-secondary);
+	line-height: 1.5;
+	margin: 0 0 var(--eyedia-space-sm) 0;
+}
+
+/* === Pro Banner (Upsell CTA) === */
+.eyedia-pro-banner {
+	background: linear-gradient(135deg, #f0f6fc, #f5f0ff);
+	border: 1px solid #c5d9ed;
+	border-radius: var(--eyedia-radius-lg);
+	padding: var(--eyedia-space-lg);
+	margin-bottom: var(--eyedia-space-lg);
+}
+
+.eyedia-pro-banner h3 {
+	font-size: 18px;
+	font-weight: 700;
+	color: var(--eyedia-text-primary);
+	margin: 0 0 var(--eyedia-space-sm) 0;
+	border-bottom: none;
+}
+
+.eyedia-pro-banner p {
+	font-size: 14px;
+	color: var(--eyedia-text-secondary);
+	line-height: 1.5;
+	margin: 0 0 var(--eyedia-space-md) 0;
+}
+
+.eyedia-upgrade-cta {
+	background: linear-gradient(135deg, #667eea, #764ba2) !important;
+	border-color: #667eea !important;
+	color: #fff !important;
+	font-weight: 600 !important;
+	padding: 8px 24px !important;
+	text-shadow: none !important;
+}
+
+.eyedia-upgrade-cta:hover {
+	opacity: 0.9;
+}
+
+.eyedia-upgrade-cta:focus {
+	outline: 2px solid #764ba2;
+	outline-offset: 2px;
+}
+
+/* === License Badge === */
+.eyedia-license-badge {
+	display: inline-block;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 4px 12px;
+	border-radius: var(--eyedia-radius);
+	line-height: 1.4;
+}
+
+.eyedia-license-badge--active {
+	background: #d4edda;
+	color: #155724;
+}
+
+.eyedia-license-badge--invalid {
+	background: #f8d7da;
+	color: #721c24;
+}
+
+.eyedia-license-badge--expired {
+	background: #fff3cd;
+	color: #856404;
+}
+
+.eyedia-license-badge--error {
+	background: var(--eyedia-surface-alt);
+	color: var(--eyedia-text-muted);
+}
+
+/* === Crawler Analytics === */
+.eyedia-analytics-section {
+	margin-top: 32px;
+	padding-top: 24px;
+	border-top: 1px solid var(--eyedia-border-light);
+}
+
+.eyedia-analytics-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-bottom: 16px;
+}
+
+.eyedia-analytics-period {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.eyedia-analytics-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
+.eyedia-analytics-card {
+	background: var(--eyedia-surface);
+	border: 1px solid var(--eyedia-border-light);
+	border-radius: var(--eyedia-radius);
+	padding: 16px;
+	text-align: center;
+}
+
+.eyedia-analytics-card-value {
+	font-size: 28px;
+	font-weight: 700;
+	color: var(--eyedia-primary);
+	line-height: 1.2;
+}
+
+.eyedia-analytics-card-label {
+	font-size: 13px;
+	color: var(--eyedia-text-secondary);
+	margin-top: 4px;
+}
+
+/* Bar chart */
+.eyedia-analytics-chart-wrap {
+	margin-bottom: 24px;
+}
+
+.eyedia-analytics-chart {
+	display: flex;
+	align-items: flex-end;
+	gap: 2px;
+	height: 120px;
+	padding: 8px 0;
+	border-bottom: 1px solid var(--eyedia-border-light);
+	overflow-x: auto;
+}
+
+.eyedia-chart-bar {
+	flex: 1;
+	min-width: 8px;
+	max-width: 24px;
+	background: var(--eyedia-primary);
+	border-radius: 2px 2px 0 0;
+	position: relative;
+	transition: background 200ms ease;
+	cursor: default;
+}
+
+.eyedia-chart-bar:hover {
+	background: var(--eyedia-primary-hover);
+}
+
+.eyedia-chart-bar[data-tooltip]::after {
+	content: attr(data-tooltip);
+	position: absolute;
+	bottom: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	background: var(--eyedia-text-primary);
+	color: #fff;
+	padding: 2px 6px;
+	border-radius: 3px;
+	font-size: 11px;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 150ms ease;
+}
+
+.eyedia-chart-bar:hover[data-tooltip]::after {
+	opacity: 1;
+}
+
+/* Tables layout */
+.eyedia-analytics-tables {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+}
+
+.eyedia-analytics-table-wrap h4 {
+	margin: 0 0 8px;
+	font-size: 14px;
+	font-weight: 600;
+}
+
+/* Bar indicator */
+.eyedia-bar-wrap {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.eyedia-bar {
+	height: 8px;
+	background: var(--eyedia-primary);
+	border-radius: 4px;
+	min-width: 2px;
+	transition: width 300ms ease;
+}
+
+.eyedia-bar-label {
+	font-size: 12px;
+	color: var(--eyedia-text-muted);
+	white-space: nowrap;
+}
+
+/* URL cells */
+.eyedia-url-cell {
+	max-width: 300px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+/* Details toggle */
+.eyedia-analytics-details > summary {
+	cursor: pointer;
+	padding: 8px 0;
+	user-select: none;
+}
+
+/* Dashboard widget */
+.eyedia-crawler-widget-total {
+	font-size: 16px;
+}
+
+.eyedia-crawler-widget-total strong {
+	font-size: 24px;
+	color: var(--eyedia-primary);
+}
+
+/* === AI Checker Integration === */
+.eyedia-checker-section {
+	margin-top: 32px;
+	padding-top: 24px;
+	border-top: 1px solid var(--eyedia-border-light);
+}
+
+.eyedia-checker-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 16px;
+	flex-wrap: wrap;
+}
+
+.eyedia-checker-results.hidden {
+	display: none;
+}
+
+.eyedia-checker-score-banner {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	padding: 16px;
+	background: var(--eyedia-surface);
+	border: 1px solid var(--eyedia-border-light);
+	border-radius: var(--eyedia-radius);
+	margin-bottom: 16px;
+}
+
+.eyedia-checker-score-circle {
+	flex-shrink: 0;
+	width: 80px;
+	height: 80px;
+	border-radius: 50%;
+	border: 4px solid var(--eyedia-primary);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--eyedia-text-primary);
+}
+
+.eyedia-checker-score-meta {
+	flex: 1;
+}
+
+.eyedia-checker-grade {
+	font-size: 16px;
+	margin-bottom: 4px;
+}
+
+.eyedia-checker-time {
+	font-size: 13px;
+	color: var(--eyedia-text-muted);
+}
+
+.eyedia-checker-summary {
+	margin-top: 8px;
+	font-size: 14px;
+	color: var(--eyedia-text-secondary);
+}
+
+.eyedia-checker-table .description {
+	font-size: 12px;
+	max-width: 300px;
+}
+
+/* === Responsive Pro === */
+@media screen and (max-width: 782px) {
+	.eyedia-pro-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.eyedia-analytics-tables {
+		grid-template-columns: 1fr;
+	}
+
+	.eyedia-analytics-toolbar {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
